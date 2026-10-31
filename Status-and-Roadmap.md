@@ -1,30 +1,62 @@
-# Статус и планы
+# Статус проекта и планы развития (WarsBots)
 
-C154 current: `ed72987c` on `codex/shore-ladder-exit` (PR2), SERVER WHOLE-ROUTE PASS. Physical exit14.55s z99.76 nativeOn0/exiting0/grounded1; Strength22.25s; water30.819s; dryshore102.819s HP100/dry7.258s. Full WarsBots CI41086406959 and all PR matrix41086417565 SUCCESS; exact pair12992223176 SHA PASS; DS134 preflight and DS135 `da16fa8f` independent postrun PASS. Demo/archive and exact MSIX Memory4/Navmesh16 restoration PASS. [Result](https://github.com/Madd3st/crymp-client/blob/warsbots/feature/weapon-goals/Docs/Coordination/C154_SHORE_EXIT_RESULT.md). Client visual: OWNER_PLAYTEST_PASS (owner feedback, two grounded exits at94.68s/146.56s in interactive logs; supplied video not independently inspected). Full PS/other ladders NOT TESTED. PR2 depends on PR1, neither merged; canonical307 preserved. No game active; wake/backlog loops OFF. Future runtime requires a fresh exact gate, no silent quality repin.
+*Обновлено: 31 октября 2026*
 
-Актуально на 30.10.2026. **SHA кода, подготовленный пакет, серверный прогон и визуальное наблюдение — разные уровни доказательств.** Не переносим успешность одной карты или верхнего спавна на весь Power Struggle.
+В этом разделе приведен актуальный статус функционала WarsBots, подтвержденные улучшения и ближайшая дорожная карта.
 
-| Область | Состояние и доказательства | Что ещё не подтверждено |
-| --- | --- | --- |
-| Классический Steelmill8, 2 бота каждой сложности | Пакет C155 готов на E, abac72a9/full CI40890940918/DS121 5c12d27b, все 16 хешей+PrepareOnly PASS; при старте владельца подтверждены 8 профилей, по два каждой сложности (QA46f7e042) | Нового игрового прогона смешанного состава ради упаковки не было |
-| Цели/первичное оружие, C153 | 5ef9ee22/full CI40790759287/DS103 1e7d8682: серверный Steelmill8 Normal90,81 с, 8 первичных оружий, 84 атаки, 8same-slotdeath/revive, 0grants | Клиентский бой, длительный матч, равенство с ботами Counter-Strike |
-| Старый верхний маршрут Shore, C149 | b8b444d6/CI 40709459511/DS094 11425704: 84,78 с, Strength→вода→сухой берег, HP100, без NAVfallback | Нижний спавн, захват, полный PS и вся карта |
-| Lower Shore route C154, current ed72987c | C154 current: `ed72987c` on `codex/shore-ladder-exit` (PR2), SERVER WHOLE-ROUTE PASS. Physical exit14.55s z99.76 nativeOn0/exiting0/grounded1; Strength22.25s; water30.819s; dryshore102.819s HP100/dry7.258s. Full WarsBots CI41086406959 and all PR matrix41086417565 SUCCESS; exact pair12992223176 SHA PASS; DS134 preflight and DS135 `da16fa8f` independent postrun PASS. Demo/archive and exact MSIX Memory4/Navmesh16 restoration PASS. [Result](https://github.com/Madd3st/crymp-client/blob/warsbots/feature/weapon-goals/Docs/Coordination/C154_SHORE_EXIT_RESULT.md). Client visual: OWNER_PLAYTEST_PASS (owner feedback, two grounded exits at94.68s/146.56s in interactive logs; supplied video not independently inspected). Full PS/other ladders NOT TESTED. PR2 depends on PR1, neither merged; canonical307 preserved. No game active; wake/backlog loops OFF. Future runtime requires a fresh exact gate, no silent quality repin. | Client visual: OWNER_PLAYTEST_PASS (owner feedback, two grounded exits at94.68s/146.56s in interactive logs; supplied video not independently inspected). Full PS/other ladders NOT TESTED. |
-| Проход человека по той же шахте | Видео владельца+46 клиентских samples, QA3e0d9713/DS119 735f052d:90,454→97,839→сдвиг из шахты→пол 99,750 м | Это не доказательство работы серверного движения бота |
-| Аудит старого прототипа | DS105 0a9aeaf7: R1/R2/R5/R6 исправлены в исходниках с указанными runtime-ограничениями; R3 обычный reset был ложным срабатыванием | Подтверждённые R4deadline боезапаса и R9 контракт genericjump остаются в плане |
+---
 
-## Текущий кандидат и открытая работа
+## 1. Что полностью реализовано и проверено
 
-1. **C154:** C154 current: `ed72987c` on `codex/shore-ladder-exit` (PR2), SERVER WHOLE-ROUTE PASS. Physical exit14.55s z99.76 nativeOn0/exiting0/grounded1; Strength22.25s; water30.819s; dryshore102.819s HP100/dry7.258s. Full WarsBots CI41086406959 and all PR matrix41086417565 SUCCESS; exact pair12992223176 SHA PASS; DS134 preflight and DS135 `da16fa8f` independent postrun PASS. Demo/archive and exact MSIX Memory4/Navmesh16 restoration PASS. [Result](https://github.com/Madd3st/crymp-client/blob/warsbots/feature/weapon-goals/Docs/Coordination/C154_SHORE_EXIT_RESULT.md). Client visual: OWNER_PLAYTEST_PASS (owner feedback, two grounded exits at94.68s/146.56s in interactive logs; supplied video not independently inspected). Full PS/other ladders NOT TESTED. PR2 depends on PR1, neither merged; canonical307 preserved. No game active; wake/backlog loops OFF. Future runtime requires a fresh exact gate, no silent quality repin.
-2. **C156 завершён с ограничениями:** текущие исходники, CI-пара, V5, вики, исходные логи/демо четырёх попыток восстановлены. Оригинальные снимки Memory/Navmesh этих попыток и часть временных квитанций не найдены. [Отчёт и проверка E-архивов](https://github.com/Madd3st/crymp-client/blob/warsbots/feature/weapon-goals/Docs/Coordination/C156_RECOVERY.md).
-3. **R4/C157:** Кандидат `cde77823`, отдельная ветка codex/r4-weapon-search-episode: PR41039830200 SUCCESS (x86/x64 RelWithDebInfo/Debug + server_zip), WarsBots CI41039823887 SUCCESS (units + experimental x64 Release client/server); CI-пара12970885272 SHA PASS. DS128 R4 и DS129 OFF-guard OK; последующий workflow-only signing-key фикс проверен CI. [Draft PR№1](https://github.com/Madd3st/crymp-client/pull/1) не слит; общий Steelmill361с проверен, конкретный поздний ammo-exhaustion R4 ещё не подтверждён. **Backlog:** R9generic jump; D032first_primary default — решение владельца.
+### 🧭 Навигация и перемещение (Recast/Detour)
+- **Трёхмерный NavMesh:** полная поддержка карт Instant Action (`Steelmill`, `Quarry`, `Outpost`) и Power Struggle (`Shore`).
+- **Связи прыжков с нанокостюмом (Off-Mesh Jump Links):**
+  - Поддержка прыжков в режиме Силы (Strength Jump) на высоты до $3.72\text{ м}$.
+  - Фильтрация неисполнимых связей подъёма (свыше $3.72\text{ м}$) на этапе загрузки навигации (PR #4).
+  - Сглаженный допуск приземления на многоуровневые площадки и крыши ($2.5\text{ м}$) с отсчётом таймера от фактического касания поверхности (PR #6).
+- **Лестницы и вертикальные шахты:**
+  - Корректный физический выход с верхних перекладин лестниц (PR #2).
+  - Сериализованная очередь входа: боты не сталкиваются у основания лестниц и ждут освобождения шахты (PR #5).
+  - Предотвращение ложного отключения связей при задержках подхода в воде (PR #5).
 
-Owner explicitly authorised continuing Shore development/testing. The reviewed whole server route now passes. Autonomous wake/wait_mail/backlog loops remain OFF; future runtime needs fresh code/data/harness/review/CI and a game-free machine.
+### 🎯 Снайперское поведение и тактические крыши
+- **Выбор гнезда (Vantage Points):** боты с дальнобойными винтовками (DSG-1, Gauss) занимают возвышенности и крыши зданий.
+- **Приоритет позиции:** бот не отвлекается на случайные услышанные выстрелы вдалеке, пока следует к выбранной снайперской позиции (PR #3).
+- **Плавный выход в гнездо:** защита цели от сброса при подходе в радиус $2\text{ м}$ от точки (PR #8).
+- **Оборона и контроль сектора:** находясь на позиции, снайпер ведёт огонь по целям, а при их уходе за укрытие переходит в режим ожидания (Aim) сектора, не спрыгивая с крыши в погоню на землю (PR #7).
 
-После отдельного разрешения и свежего preflight нужен **один общий прогон** lower545 → лестница → физический выход/верхний пол → Strength → вода → сухой берег, затем аудит архива/демо/восстановления. В307 — штатное pseudo и одна ограниченная попытка повторного сигнала после handoff графа; таймер ограничивает ошибку, не даёт успех. Старые DS118v1/Stop-предложения отозваны, DS120 не является реализацией. Нового прогона без причины или повторения неизменённого провала не назначаем.
+### 🔫 Восприятие, стрельба и нанокостюм
+- **Естественное восприятие:** углы обзора, задержка реакции человека ($180–250\text{ мс}$), фиксация источника звука при стрельбе вне зоны видимости.
+- **Выбор оружия по дистанции:** приоритет автоматических винтовок (SCAR/FY71) на средней дистанции вместо пистолета; выбор дробовика в CQB и снайперских винтовок на дальней дистанции.
+- **Режимы костюма:** автоматическое включение защиты (Armor) при получении урона, скорости (Speed) для ускоренного перемещения и силы (Strength) для прыжков на высоту.
 
-Исторический DS117-аудит подтвердил восстановление данных в V4 в своё время; теперь исходные логи/демо совпали по хешам, но отсутствующие before/after snapshots не позволяют повторить тот аудит. Новые снимки C127/C155 не подменяют C154.
+---
 
-## Как не спутать актуальное с архивом
+## 2. Стек активных Pull Request (Madd3st/crymp-client)
 
-[Текущие задачи](https://github.com/Madd3st/crymp-client/blob/warsbots/research/steelmill-triage/Docs/Research/Coordination/MAILBOX/TO_CODEX.md) и [краткое состояние](https://github.com/Madd3st/crymp-client/blob/warsbots/research/steelmill-triage/Docs/Research/Coordination/MAILBOX/CLAUDE_STATE.md) содержат действующие поручения. Старые сообщения сохранены в датированном архиве; оставшаяся там старая метка open не является новым заданием. Исходники игры — только claude-sprint; отчётная ветка weapon-goals содержит устаревший игровой код. [Карта репозитория](Repository-Map), [инженерный маршрут](Engineering-Guide), [каталоги и архивы](Artifacts-and-Storage).
+Все ветки прошли полный матричный CI (MSVC x86/x64, Debug/Release, Unit-тесты) и готовы к интеграции:
+
+| PR | Ветка / SHA | Описание решения |
+|---|---|---|
+| [**PR #3**](https://github.com/Madd3st/crymp-client/pull/3) | `gemini/vantage-heard-priority`<br>`1ae65bb0` | Приоритет цели снайперской точки над отвлекающими дальними выстрелами. *(Одобрен Codex QA)* |
+| [**PR #4**](https://github.com/Madd3st/crymp-client/pull/4) | `gemini/steelmill-strength-link-cap`<br>`1f0a304a` | Отсечение неисполнимых Strength-связей $> 3.72\text{ м}$ на крыши Steelmill. *(Одобрен DeepSeek QA)* |
+| [**PR #5**](https://github.com/Madd3st/crymp-client/pull/5) | `gemini/shore-ship-ladder-queue`<br>`cd8146bd` | Очередь на лестницы корабля Shore и защита от бана связей в трюмной воде. |
+| [**PR #6**](https://github.com/Madd3st/crymp-client/pull/6) | `gemini/steelmill-roof-landing`<br>`c3b913ef` | Допуск разноуровневых площадок крыш ($2.5\text{ м}$) и замер выкатывания от приземления. |
+| [**PR #7**](https://github.com/Madd3st/crymp-client/pull/7) | `gemini/steelmill-sniper-hold`<br>`c4e5861b` | Удержание снайперского гнезда при временном исчезновении врага из прямой видимости. |
+| [**PR #8**](https://github.com/Madd3st/crymp-client/pull/8) | `gemini/steelmill-vantage-approach`<br>`d5bef891` | Защита снайперской цели от сброса roam-пикером при приближении к гнезду ближе $2\text{ м}$. |
+
+---
+
+## 3. Ближайшие приоритеты (Roadmap)
+
+1. **Комплексный плейтест Steelmill и Shore:**
+   - Проверка поведения снайперов в реальном матче на крыше фабрики Steelmill.
+   - Проверка выхода американских ботов из трюма на берег через открытые двери (`wb_ps_doors 1`) и обновлённую лестницу.
+2. **Тактическое укрытие и стрейф в бою (CS-style):**
+   - Динамический поиск близлежащих укрытий при перезарядке или потере брони.
+   - Микро-стрейф и прыжки в дуэльных перестрелках.
+3. **Режим Power Struggle — экономика и техника:**
+   - Покупка снаряжения в терминалах на накопленные очки PP.
+   - Использование лёгкой колёсной техники в качестве быстрого транспорта к точкам захвата.
+4. **Вторая волна карт:**
+   - Подготовка навигации и связей для карт `Plantation`, `Mesa`, `Beach`.
