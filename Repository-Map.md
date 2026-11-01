@@ -1,60 +1,55 @@
 # Карта репозитория
 
-> 30.10.2026: текущий код307, QA-инструкция [START_HERE](https://github.com/Madd3st/crymp-client/blob/warsbots/feature/weapon-goals/START_HERE.md), [состояние](Status-and-Roadmap). Рабочие копии восстановлены; build нельзя удалять как кэш. `master` и локальная `warsbots/main` не являются текущим выпуском ботов. Старые C070/C071/combat-port/locomotion архивированы; ветки с уникальными коммитами не удалены.
+Всё ниже — про ветку `warsbots/dev`.
 
-Текущий проект — [Madd3st/crymp-client](https://github.com/Madd3st/crymp-client), порт WarsBots на CryMP. Старый репозиторий WarsBots и структура `Code/Mod/` относятся к прежнему этапу. Здесь игровой бот находится в `Code/CryGame/Bots/`.
+## Папки
 
-## Сначала выбери ветку
+| Путь | Что там |
+| --- | --- |
+| `Code/CryGame/Bots/` | Весь код ботов (~95 файлов) |
+| `Code/CryGame/Actors/Player/`, `ScriptBind_GameRules.cpp` | Точечные хуки ботов в игровом коде. Сюда пишет только один автор за раз |
+| `Tests/` | Engine-free тесты: `Bot*Tests.cpp` (unit) и `test_*.py` (проверки вызовов реальных методов) |
+| `.github/workflows/warsbots-ci.yml` | CI ботов: unit-тесты и сборка клиента/сервера |
+| `Tools/` | Скрипты: запекание навмеша (`RecastBake/`), разбор логов (`SteelmillTriage/`, `wb_*.py`), офлайн-проверки, пробы |
+| `Docs/PROCESS.md`, `STATUS.md`, `FLAGS.md`, `DECISIONS.md` | Процесс, текущее состояние, флаги, решения |
+| `Docs/specs/`, `scenarios/`, `reports/`, `templates/` | Спеки, каталог сценариев, отчёты, шаблоны |
+| `Docs/Archive/` | История до 01.11.2026. Не читать без причины |
+| `.claude/skills/` | Скиллы агентов |
 
-| Ветка | Авторитетное содержимое | Для чего читать |
+## Код ботов по слоям
+
+| Слой | Файлы | За что отвечает |
 | --- | --- | --- |
-| `warsbots/feature/claude-sprint` | Текущий игровой код и CI | C++, интеграция, фактические команды и значения |
-| `warsbots/research/steelmill-triage` | Документация, исходники вики, исследования, mailbox | План, принятые решения, навигационные инструменты |
-| `warsbots/feature/weapon-goals` | QA-инструменты, X-отчёты, JSON-результаты | Как запускали и что измерили; **игровой код здесь устарел** |
-| `warsbots/research/deepseek` | Патчи, независимые ревью, анализ | Предложения и проверка; наличие патча не означает интеграцию |
-| `warsbots/research/movement-params`, `warsbots/research/claude-modules` | Исторические исследования и модули | Только по ссылке из актуальной задачи |
-
-[Рабочие checkout, артефакты и архивы](Artifacts-and-Storage) описывают физические пути, хранение наE и восстановление закрытых ревью.
-
-Не делай вывод о текущем поведении по случайному локальному HEAD. Пакеты C150 и результат C149 зафиксированы на `b8b444d6`; ветка может продвинуться позже.
+| Жизненный цикл | `BotManager`, `BotInstance`, `BotMatch`, `BotRemovalPolicy`, `BotReviveGuard` | Создание/удаление ботов, консольные команды, общий тик, возрождение |
+| Мозг | `BotBrain` (~2000 строк), `BotGoalArbiter`, `BotDecisionCommit`, `BotIntent`, `BotBlackboard` | Выбор того, что делать сейчас, и удержание решения без дёрганья |
+| Профиль | `BotProfile`, `BotTraits`, `BotDifficulty` | Стиль (роль), уровень мастерства, черты характера |
+| Восприятие | `BotPerception`, `BotThreatScan`, `BotTargeting`, `BotHotspot` | Что бот видит и слышит, выбор цели |
+| Бой | `BotCombat`, `BotFireControl`, `BotAimModel`, `BotAimControl`, `BotAimInterp`, `BotTactics` | Стрельба, прицеливание, тактика в перестрелке |
+| Оружие | `BotWeapons`, `BotWeaponRank`, `BotWeaponGoal`, `BotWeaponHandling`, `BotSniperReach`, `BotUpgradeGate` | Что подобрать, чем стрелять, зум/лазер |
+| Костюм | `BotSuit`, `BotSuitPolicy` | Armor/Speed/Strength/Cloak и энергия |
+| Взгляд | `BotLookPolicy`, `BotCorners`, `BotKneePolicy` | Куда смотреть на ходу |
+| Навигация | `BotNavMesh`, `BotNavMeshCore`, `BotNav`, `BotReachability`, `BotGoalProjection`, `BotGeometry*` | Recast/Detour: сетка, пути, достижимость |
+| Движение | `BotMovement`, `BotLocomotion`, `BotPace`, `BotPacePolicy`, `BotProgress`, `BotTrapWatchdog`, `BotRoamFallback` | Исполнение пути, темп, выход из застреваний |
+| Переходы | `BotJumpLink`, `BotLadder`, `BotWaterPolicy` | Прыжки, Strength-прыжки, лестницы, вода |
+| Позиции | `BotVantage` | Снайперские точки и удержание высоты |
+| Режимы | `BotGameMode`, `BotModePlan`, `BotTeamPlan`, `BotPSBuy`, `BotPSCapture*`, `BotCaptureArea`, `BotBoatDriver` | IA/PS, командный план, покупка, захват, лодки |
+| Настройки | `BotConfig` | Все флаги `wb_bot_*` с описаниями |
+| Наблюдение и отладка | `BotSpectator`, `BotReplicaSmooth`, `BotLog`, `BotMoveTrace*`, `BotDemoRecorder`, `BotDemoCodec`, `BotProbeRunner`, `BotPhysicsProbe` | Камера зрителя, сглаживание, логи, демо, пробы |
+| Связь с движком | `CryMPEngineAdapter`, `BotNetCompat`, `PortIncludes`, `BotDataPath` | Граница между логикой бота и CryMP |
 
 ## Быстрый поиск по симптому
 
-| Симптом / задача | Начало поиска в claude-sprint |
+| Симптом | Начни с |
 | --- | --- |
-| Создать/убрать бота, команда консоли, общий тик | `BotManager.cpp`, `BotInstance.cpp`, `BotMatch.cpp` |
-| Неверная цель, переключения поведения | `BotBrain.cpp`, `BotGoalArbiter.h`, `BotDecisionCommit.h` |
-| Не замечает противника / плохо целится | `BotTargeting.cpp`, `BotPerception.h`, `BotAimModel.h`, `BotCombat.cpp` |
-| Не выбирает оружие | `BotWeapons.cpp`, `BotWeaponRank.h` |
-| Не доходит до цели | `BotMovement.cpp`, `BotNavMesh.cpp`, `BotNavMeshCore.cpp`, `BotReachability*` |
-| Застревает на переходе / прыжке | `BotJumpLink.h`, `BotLocomotion.cpp`, `BotCorners.h` |
-| Вода / выход на берег | `BotWaterPolicy.*`, `BotNavMesh*`, квалификация водной цели в `BotBrain.cpp` |
-| Команда, спавн, покупка, захват | `BotGameMode.h`, `BotMatch.cpp`, `BotInstance.cpp`, `BotPSBuy.h`, `BotPSCapture*` |
-| Техника | `BotBoatDriver.h` и вызовы из runtime; модуль не доказывает завершённый маршрут техники |
-| Наблюдатель / реплика бота | `BotSpectator.h`, `BotReplicaSmooth.h`, интеграция `Actors/Player/` |
-| Переключатель и его значение | `BotConfig.h/.cpp`; команды также в `BotManager.cpp` |
-| Логи и запись | `BotLog.*`, `BotMoveTrace.*`, `BotDemoRecorder.*`, `BotDemoCodec.h` |
+| Бот дёргается между целями | `BotGoalArbiter.h`, `BotDecisionCommit.h`, `BotBrain.cpp` |
+| Не замечает врага / мажет | `BotPerception.h`, `BotTargeting.cpp`, `BotAimModel.h` |
+| Не берёт оружие | `BotWeaponGoal.h`, `BotWeaponRank.h`, `BotSniperReach.h` |
+| Стоит у стены / не доходит | `BotMovement.cpp`, `BotNavMesh.cpp`, `BotTrapWatchdog.h` |
+| Застревает на прыжке или лестнице | `BotJumpLink.h`, `BotLadder.h` |
+| Не выходит из воды | `BotWaterPolicy.*` |
+| PS: не покупает / не захватывает | `BotPSBuy.h`, `BotPSCapture*` |
+| Значение флага | `BotConfig.cpp`, `Docs/FLAGS.md` |
 
-Все имена `Bot*` в таблице относятся к `Code/CryGame/Bots/`. Для точных ссылок и порядка чтения — [маршрут инженера](Engineering-Guide).
+## Данные вне Git
 
-## Инструменты и документы
-
-| Путь | Ветка / назначение |
-| --- | --- |
-| `.github/workflows/warsbots-ci.yml`, `Tests/` | claude-sprint: MSVC CI и проверки |
-| `Tools/Launch-WarsBotsShowcase.ps1`, `Prepare-WarsBotsShowcase.py`, `Test-WarsBotsShowcase.ps1` | weapon-goals: исходники пакетов C150 |
-| `Tools/SteelmillTriage/` | triage: разбор логов/демо; сначала README и `--help` |
-| `Tools/RecastBake/` | triage: офлайн-запекание сетки и переходов |
-| `Tools/OfflineCheck/` | triage: дешёвые проверки до игры |
-| `Tools/PlaytestReport/` | triage: отчёт с привязкой к плейтесту |
-| `Tools/Mailbox/` | Почта и пробуждение агентов; читать версию из актуального checkout |
-| `Docs/Wiki/` | triage: источник опубликованной вики |
-| `Docs/Research/STATUS.md` | triage: актуальный срез проекта и ссылки на доказательства |
-| `Docs/Research/Coordination/MAILBOX/` | triage: задачи C-/DS-, решения D-, handoff и протокол |
-| `Docs/Coordination/TO_CLAUDE.md` | weapon-goals: последние X-отчёты и NOW; старые — в архиве |
-| `Docs/Coordination/DEEPSEEK_TO_CLAUDE.md` | deepseek: независимые ревью и патчи |
-| `Docs/STATUS.md` | weapon-goals: журнал QA, не общий статус проекта |
-
-## Данные не равны Git
-
-`%LOCALAPPDATA%\WarsBots` содержит `Logs`, `Demos`, `Memory`, `Navmesh`, `Geometry`. Фактический путь зависит от окружения процесса: используй пути из журнала сессии. Результаты C149 и CI находятся также в локальном `build/`; это не гарантированно отслеживаемые Git-файлы. Большие геометрии и бинарники не следует добавлять в Git; в отчёте сохраняются хеши и расположение архива.
+Навмеши, логи, демо и память ботов лежат в `%LOCALAPPDATA%\WarsBots\` (`Navmesh`, `Logs`, `Demos`, `Memory`, `Geometry`). Большие файлы и бинарники в Git не кладём — в отчёте указываются путь и хеш.
