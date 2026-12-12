@@ -1,16 +1,20 @@
-**WarsBots**
-- [Главная](Home)
-- [Статус и планы](Status-and-Roadmap)
-- [Как играть с ботами сейчас](Play-With-Bots-Now)
-- [Запуск и игра](Running-and-Playing)
+**[WarsBots](Home)**
 
-**Разработчику**
-- [Первое знакомство](Getting-Started)
-- [Как мы работаем](How-We-Work)
-- [Карта репозитория](Repository-Map)
-- [Архитектура бота](Bot-Architecture)
+- [Состояние и планы](Status-and-Roadmap)
+- [Для игроков](Play-With-Bots-Now)
+- [Запуск](Running-and-Playing)
+- [Консоль](Console-Commands)
+- [Проблемы](Troubleshooting)
+
+**Как устроены боты**
+
+- [Поведение](Bot-Architecture)
 - [Навигация](Navigation)
-- [Команды и настройки](Console-Commands)
-- [Проверки](Testing)
-- [Разбор проблем](Troubleshooting)
 - [Словарь](Glossary)
+
+**Разработка**
+
+- [Первый шаг](Getting-Started)
+- [Карта кода](Repository-Map)
+- [Процесс SOLO](How-We-Work)
+- [Тестирование](Testing)
