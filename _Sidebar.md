@@ -1,5 +1,7 @@
 **[WarsBots](Home)**
 
+[Engineering case study · EN](Engineering-Case-Study)
+
 - [Состояние и планы](Status-and-Roadmap)
 - [Для игроков](Play-With-Bots-Now)
 - [Запуск](Running-and-Playing)

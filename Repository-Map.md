@@ -3,7 +3,9 @@
 | Задача | Точка входа |
 | --- | --- |
 | Создание, удаление, список ботов, готовность уровня | BotManager.cpp |
-| Выбор действия и координация исполнителей | BotBrain.cpp |
+| Выбор действия и координация исполнителей | BotBrain.cpp и BotBrainControl.cpp |
+| Путь, исполнение приказа и восстановление | BotBrainNavigation.cpp, BotBrainPowerStruggle.cpp, BotBrainRecovery.cpp и BotTravelTasks.h |
+| Диагностика эпизодов | Tools/OfflineCheck/shore_episodes.py |
 | Состав команды, назначение задач и смена владельца точки | BotTeamOrders.h и BotPSCapture.cpp |
 | Сетка, стоимость поиска и измерение времени | BotNavMeshCore.cpp и BotNavMesh.cpp |
 | Выход из тупика и контроль прогресса | BotUnstick.h и BotTrapWatchdog.h |

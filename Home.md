@@ -1,15 +1,20 @@
+![WarsBots · траектория бота на Shore](https://raw.githubusercontent.com/Madd3st/crymp-client/master/.github/warsbots.svg)
+
 # WarsBots
 
-Серверные боты для **Crysis (2007)** в мультиплеере [CryMP](https://github.com/crymp-net/crymp-client). Цель проекта — сыграть полноценный матч Power Struggle, даже если на сервере нет других людей.
+Серверные боты для **Crysis (2007)** на базе [CryMP](https://crymp.org). В режиме Power Struggle две команды захватывают объекты и оставляют защитников на важных точках. Проект объединяет игровой ИИ на C++, навигацию Recast/Detour и анализ матчей на Python.
 
-**Состояние на 12 декабря 2026 года.** Проверяем 15 ботов на Shore. Команды получают приказы, перемещаются и борются за точки. Главные открытые вопросы — долгие остановки, выход из воды и результативность команд в течение матча. Релиза для публичных серверов пока нет.
+[**Engineering case study · EN**](Engineering-Case-Study) · [Исходный код](https://github.com/Madd3st/crymp-client/tree/013918872bfe250c9b1f3616e5ddd5286753a6d1/Code/CryGame/Bots) · [Результаты испытаний](Status-and-Roadmap)
 
-| Мне нужно | Начать здесь |
+### С чего начать
+
+| Задача | Страницы |
 | --- | --- |
-| Понять, во что уже можно играть | [Для игроков](Play-With-Bots-Now) |
-| Проверить локальный сервер | [Запуск](Running-and-Playing) · [Команды](Console-Commands) · [Проблемы](Troubleshooting) |
-| Узнать, что изменилось | [Статус и планы](Status-and-Roadmap) · [Кандидат #69](https://github.com/Madd3st/crymp-client/pull/69) |
-| Разобраться в поведении | [Архитектура](Bot-Architecture) · [Навигация](Navigation) |
-| Начать разработку | [Первый шаг](Getting-Started) · [Карта кода](Repository-Map) · [Проверки](Testing) |
+| Оценить проект за пару минут | [Разбор инженерной задачи](Engineering-Case-Study) · [Состояние и план](Status-and-Roadmap) |
+| Разобраться в поведении | [Архитектура](Bot-Architecture) · [Навигация](Navigation) · [Карта кода](Repository-Map) |
+| Подготовить локальную проверку | [Первый шаг](Getting-Started) · [Тестирование](Testing) · [Запуск](Running-and-Playing) |
+| Узнать, можно ли уже играть | [Для игроков](Play-With-Bots-Now) · [Проблемы](Troubleshooting) |
 
-Игровая разработка идёт в [warsbots/dev](https://github.com/Madd3st/crymp-client/tree/warsbots/dev). Ветка master сохраняет базовый CryMP. Старый проект Crysis Wars и его DLL для этого форка не подходят.
+**19 декабря 2026.** Проведены три контрольных матча по 600 секунд с 15 ботами. Устранена выдача старой цели после возрождения в проверенных сценариях. На Shore остаются длинные эпизоды движения в пределах одного участка. Публичный релиз пока не готов.
+
+Ветка [warsbots/dev](https://github.com/Madd3st/crymp-client/tree/warsbots/dev) содержит основную разработку. Свежие изменения Shore доступны в [черновике #69](https://github.com/Madd3st/crymp-client/pull/69). В master сохранена исходная игровая база CryMP. Старый проект для Crysis Wars использовал другую версию игры.
